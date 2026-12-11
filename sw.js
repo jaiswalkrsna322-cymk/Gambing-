@@ -1,5 +1,5 @@
 // FIX: bump CACHE version whenever index.html changes — prevents stale cached files
-const CACHE='bet-v6-'+('20260314');
+const CACHE='bet-v8-20261211-calendar-trend-fix';
 const ASSETS=['./index.html','./manifest.json','./icon.svg','https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)));self.skipWaiting();});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))));self.clients.claim();});
